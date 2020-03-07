@@ -1,5 +1,7 @@
 ## What is the Type System
 
+[`Type System` in Wiki](https://en.wikipedia.org/wiki/Type_system)
+
 
 ### Type Systems: Static vs. Dynamic
 
