@@ -101,3 +101,4 @@
 1. [A Primer on Type Systems](https://www.cs.uaf.edu/users/chappell/public_html/class/2018_spr/cs331/docs/types_primer.html)
 2. [柯里化的前生今世（十）：类型和类型系统 作者：何幻](https://zhuanlan.zhihu.com/p/34200056)
 3. [弱类型、强类型、动态类型、静态类型语言的区别是什么？问题中rainoftime的回答](https://www.zhihu.com/question/19918532/answer/21647195)
+4. [Comparison of programming languages by type system](https://en.wikipedia.org/wiki/Comparison_of_programming_languages_by_type_system)
