@@ -2,9 +2,14 @@
 
 [`Type System` in Wiki](https://en.wikipedia.org/wiki/Type_system)
 
+>In computer science, specifically software engineering and hardware engineering, formal methods are a particular kind of mathematically rigorous techniques for the specification, development and verification of software and hardware systems.[1] The use of formal methods for software and hardware design is motivated by the expectation that, as in other engineering disciplines, performing appropriate mathematical analysis can contribute to the reliability and robustness of a design.
+>在计算机科学中，尤其在软件工程和硬件工程领域，形式化方法（Formal method），是一种数学方法，用于软件和硬件系统的描述（specification）、开发（development）和验证（verification）。旨在能像其它工程学科一样，通过用数学进行分析，来提高设计的可靠性（reliability）和健壮性（robustness）。
+
+
+
 类型系统使用了证明论（Proof theory）方法，通过给程序中的值指定不同的种类，来证明程序的某些行为不会发生。
 
-### > 
+### 安全性
 安全性如果一块代码不会产生『未捕获的错误』，就称它为安全的（safe）。如果语言中的所有程序都是安全的，就称该语言是安全的。因此，语言如果具有安全性，就不会发生潜在的运行时错误。无类型语言和类型化的语言都可以保障安全性。无类型语言可以使用运行时检测来实现，而类型化的语言通过类型来拒绝那些可能会出现不安全性质的程序，类型化的语言也可能会混用运行时检测和类型校验。
 
 ### 类型化
@@ -14,7 +19,20 @@
 ### 类型标记
 类型标记类型系统是类型化语言的一个组成部分，它用来计算和跟踪程序中所有表达式的类型，从而判断某段程序是否表现良好（well behaved）。类型化语言是得益于类型系统，而与代码中是否具有类型标记无关。如果程序语言的语法中含有类型标记，就称该语言是显式类型化的（explicitly typed），否则就称为隐式类型化的（implicitly typed）。主流类型化的语言，都是显式类型化的。但是，ML和Haskell可以省略类型声明，它们的类型系统会自动推断出程序的类型。
 
-### 什么是『错误』判断一块代码是否具有运行时错误，这个问题是不可判定的，即，在不运行这块代码的情况下，不存在一个通用算法回答是或否。因此，实际操作上，我们需要缩小待排除的运行时错误的范围。我们指定一个运行时错误的子集，它包含所有的『未捕获的错误』，还包含一部分『被捕获的错误』，我们称这些错误为『被禁止的错误』（forbidden error）。
+### 什么是『错误』
+**判断一块代码是否具有运行时错误，这个问题是不可判定的**，即，在不运行这块代码的情况下，不存在一个通用算法回答是或否。因此，实际操作上，我们需要缩小待排除的运行时错误的范围。我们指定一个运行时错误的子集，它包含所有的『未捕获的错误』，还包含一部分『被捕获的错误』，我们称这些错误为『被禁止的错误』（forbidden error）。
+
+如果程序不会产生『被禁止的错误』，就说该程序『行为良好』（well behaved），因此『行为良好』的程序一定是安全的。
+
+程序的安全性比『行为良好』更重要，类型系统的主要目标就是保证程序的安全性——在运行时不会出现『未捕获的错误』。然而，实际操作中，大部分类型系统被设计成保证程序的『行为良好』，从而也能保证程序的安全性。
+
+### 静态检测和动态检测
+为了避免歧义，下文不再使用静态类型和强类型这样的术语，来表示语言的全局特征，而是使用了静态检测（statically check）和强类型检测（strongly check），来表示某个阶段或者这个阶段的性质。如果某个类型化的语言可以不通过运行，只通过编译时的静态检测（statically check），来保证程序的『行为良好』，这样的语言称为『被静态检测』的语言。如果某个无类型语言，可以在运行时排除『被禁止的错误』，就称为『被动态检测』的语言。（这里指的是动态检测，而不一定是动态类型检测语言被动态检测，也并不意味着运行时可以不加检测的执行。被静态检测的语言，通常也需要一些运行时检测，来保证安全性。例如，数组越界，通常使用动态检测来确定。
+
+### 类型系统的强弱
+一个类型化的语言，如果所有合法的程序都是『行为良好』的，就称该语言是被『强类型检测』的（strongly checked）。因此，强类型检测的语言具有以下特征：a) 不会发生『未捕获的错误』——安全性。b) 那些指定为『被禁止的错误』的『被捕获的错误』不会发生。c) 一些『被捕获的错误』可能发生，需要程序员来避免。相反，如果某些『未捕获的错误』不能被静态检测，就有可能出现不安全的代码，我们就称该语言是被『弱类型检测』的（weakly checked）。
+
+
 
 ### Type Systems: Static vs. Dynamic
 
