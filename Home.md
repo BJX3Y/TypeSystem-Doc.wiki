@@ -1,8 +1,16 @@
 ## What is the Type System
 
 
+### Type Systems: Static vs. Dynamic
 
 
+### What is The Type Safety
+
+### Specifying Types: Manifest vs. Implicit
+
+### Checking Types: Nominal vs. Structural
+
+### Type Safety: Strong [ick!], Weak [ick!], Sound
 
 ## The Type System Of The Language `Golang` 
 
