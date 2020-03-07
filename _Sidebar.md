@@ -1,4 +1,4 @@
-#### Chapter One
+#### What is the Type System
 * 1
 * 2
 * 3
