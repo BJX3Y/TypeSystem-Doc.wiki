@@ -3,6 +3,7 @@
 [`Type System` in Wiki](https://en.wikipedia.org/wiki/Type_system)
 
 >In computer science, specifically software engineering and hardware engineering, formal methods are a particular kind of mathematically rigorous techniques for the specification, development and verification of software and hardware systems.[1] The use of formal methods for software and hardware design is motivated by the expectation that, as in other engineering disciplines, performing appropriate mathematical analysis can contribute to the reliability and robustness of a design.
+
 >在计算机科学中，尤其在软件工程和硬件工程领域，形式化方法（Formal method），是一种数学方法，用于软件和硬件系统的描述（specification）、开发（development）和验证（verification）。旨在能像其它工程学科一样，通过用数学进行分析，来提高设计的可靠性（reliability）和健壮性（robustness）。
 
 
