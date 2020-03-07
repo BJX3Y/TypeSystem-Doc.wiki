@@ -4,7 +4,7 @@
 
 
 
-2. The Type System Of The Language `Golang` 
+## The Type System Of The Language `Golang` 
 
 
 
